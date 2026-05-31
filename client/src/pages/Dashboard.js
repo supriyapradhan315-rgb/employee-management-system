@@ -3,7 +3,7 @@ import axios from "axios";
 import "../App.css";
 
 // API URL (use .env in production)
-const API = "http://localhost:5000/api/employees";
+const API = "https://employee-management-system-o6zp.onrender.com/api/employees";
 
 export default function Dashboard() {
   const [employees, setEmployees] = useState([]);
