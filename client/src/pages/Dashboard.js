@@ -18,7 +18,7 @@ export default function Dashboard() {
   const fetchEmployees = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:5000/api/employees"
+        "https://employee-management-system-o6zp.onrender.com"
       );
 
       setEmployees(res.data);
@@ -45,7 +45,7 @@ export default function Dashboard() {
 
     try {
       await axios.post(
-        "http://127.0.0.1:5000/api/employees",
+        "https://employee-management-system-o6zp.onrender.com/api/employees",
         {
           name,
           email,
@@ -65,7 +65,7 @@ export default function Dashboard() {
   const updateEmployee = async () => {
     try {
       await axios.put(
-        `http://127.0.0.1:5000/api/employees/${editId}`,
+        `https://employee-management-system-o6zp.onrender.com/api/employees/${editId}`,
         {
           name,
           email,
@@ -85,7 +85,7 @@ export default function Dashboard() {
   const deleteEmployee = async (id) => {
     try {
       await axios.delete(
-        `http://127.0.0.1:5000/api/employees/${id}`
+        `https://employee-management-system-o6zp.onrender.com/api/employees/${id}`
       );
 
       fetchEmployees();
