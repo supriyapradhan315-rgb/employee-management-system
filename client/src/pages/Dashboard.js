@@ -1,0 +1,201 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import "../App.css";
+
+export default function Dashboard() {
+  const [employees, setEmployees] = useState([]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [job, setJob] = useState("");
+  const [editId, setEditId] = useState(null);
+
+  // FETCH EMPLOYEES
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
+
+  const fetchEmployees = async () => {
+    try {
+      const res = await axios.get(
+        "http://127.0.0.1:5000/api/employees"
+      );
+
+      setEmployees(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // CLEAR FORM
+  const clearForm = () => {
+    setName("");
+    setEmail("");
+    setPhone("");
+    setJob("");
+    setEditId(null);
+  };
+
+  // ADD EMPLOYEE
+  const addEmployee = async () => {
+    if (!name || !email || !phone || !job) {
+      alert("Fill all fields");
+      return;
+    }
+
+    try {
+      await axios.post(
+        "http://127.0.0.1:5000/api/employees",
+        {
+          name,
+          email,
+          phone,
+          job,
+        }
+      );
+
+      fetchEmployees();
+      clearForm();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // UPDATE EMPLOYEE
+  const updateEmployee = async () => {
+    try {
+      await axios.put(
+        `http://127.0.0.1:5000/api/employees/${editId}`,
+        {
+          name,
+          email,
+          phone,
+          job,
+        }
+      );
+
+      fetchEmployees();
+      clearForm();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // DELETE EMPLOYEE
+  const deleteEmployee = async (id) => {
+    try {
+      await axios.delete(
+        `http://127.0.0.1:5000/api/employees/${id}`
+      );
+
+      fetchEmployees();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // EDIT EMPLOYEE
+  const editEmployee = (emp) => {
+    setName(emp.name);
+    setEmail(emp.email);
+    setPhone(emp.phone);
+    setJob(emp.job);
+    setEditId(emp._id);
+  };
+
+  return (
+    <div className="container">
+      <div className="card">
+        <h1>Employee Management System</h1>
+
+        <input
+          type="text"
+          placeholder="Enter Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+
+        <input
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Enter Phone"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Enter Job"
+          value={job}
+          onChange={(e) => setJob(e.target.value)}
+        />
+
+        <div className="btns">
+          <button onClick={addEmployee}>
+            Add Employee
+          </button>
+
+          <button
+            onClick={updateEmployee}
+            disabled={!editId}
+          >
+            Update Employee
+          </button>
+        </div>
+
+        <h2>Employees</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Job</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {employees.map((emp, index) => (
+              <tr key={emp._id}>
+                <td>{index + 1}</td>
+                <td>{emp.name}</td>
+                <td>{emp.email}</td>
+                <td>{emp.phone}</td>
+                <td>{emp.job}</td>
+
+                <td>
+                  <button
+                    className="edit"
+                    onClick={() =>
+                      editEmployee(emp)
+                    }
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    className="delete"
+                    onClick={() =>
+                      deleteEmployee(emp._id)
+                    }
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
